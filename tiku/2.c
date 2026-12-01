@@ -4,24 +4,24 @@
 
 int main()
 {
-    int max(double a[]);
+    int max( int n,double a[]);
     int n;
-    scanf_s("%d",&n);
+    scanf_s("%lf",&n);
     double a[100];
     for(int i=0;i<n;i++)
     {
-        scanf_s("%d",&a[i]);
+        scanf_s("%lf",&a[i]);
     }
-    prinff("%d",max(a)) ;
+    printf("%d",max(n,a)) ;
 return 0;
 
 }
 
 
-int max(double a[])
+int max(int n,double a[])
 {
     int m=0;
-    for(int i=0;i<n;i++)
+    for(int i=1;i<n;i++)
     {
        if(a[i+1]>a[i])
        m=i+1;
