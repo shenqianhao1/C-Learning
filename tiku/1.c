@@ -10,7 +10,7 @@ int main()
     int b;
     int a[100];
     int c;
-    scanf_s("%d,",&b);
+    scanf_s("%d",&b);
     for(int i=0;i<b;i++)
     {
         scanf_s("%d",&a[i]);
