@@ -6,7 +6,7 @@ int main()
 {
     int max( int n,double a[]);
     int n;
-    scanf_s("%lf",&n);
+    scanf_s("%d",&n);
     double a[100];
     for(int i=0;i<n;i++)
     {
@@ -23,9 +23,8 @@ int max(int n,double a[])
     int m=0;
     for(int i=1;i<n;i++)
     {
-       if(a[i+1]>a[i])
-       m=i+1;
+       if(a[i]>a[m])
+       m=i;
     }
-      return m;
-    
+    return m;
 }

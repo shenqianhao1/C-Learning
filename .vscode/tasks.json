@@ -25,25 +25,16 @@
             "dependsOn": "创建编译输出目录"
         },
         {
-            "type": "cppbuild",
+            "type": "shell",
             "label": "C/C++: cl.exe 生成活动文件",
-            "command": "cl.exe",
-            "args": [
-                "/Zi",
-                "/EHsc",
-                "/nologo",
-                "/source-charset:utf-8",
-                "/execution-charset:.936",
-                "/Fe${workspaceFolder}\\build\\${relativeFileDirname}\\${fileBasenameNoExtension}.exe",
-                "/Fo${workspaceFolder}\\build\\${relativeFileDirname}\\${fileBasenameNoExtension}.obj",
-                "/Fd${workspaceFolder}\\build\\${relativeFileDirname}\\${fileBasenameNoExtension}.compiler.pdb",
-                "${file}",
-                "/link",
-                "/PDB:${workspaceFolder}\\build\\${relativeFileDirname}\\${fileBasenameNoExtension}.pdb",
-                "/ILK:${workspaceFolder}\\build\\${relativeFileDirname}\\${fileBasenameNoExtension}.ilk"
-            ],
+            "command": "call \"D:\\visual studio\\Community\\Common7\\Tools\\VsDevCmd.bat\" -no_logo -arch=x64 && cl.exe /Zi /EHsc /nologo /source-charset:utf-8 /execution-charset:.936 /Fe\"${workspaceFolder}\\build\\${relativeFileDirname}\\${fileBasenameNoExtension}.exe\" /Fo\"${workspaceFolder}\\build\\${relativeFileDirname}\\${fileBasenameNoExtension}.obj\" /Fd\"${workspaceFolder}\\build\\${relativeFileDirname}\\${fileBasenameNoExtension}.compiler.pdb\" \"${file}\" /link /PDB:\"${workspaceFolder}\\build\\${relativeFileDirname}\\${fileBasenameNoExtension}.pdb\" /ILK:\"${workspaceFolder}\\build\\${relativeFileDirname}\\${fileBasenameNoExtension}.ilk\"",
+            "args": [],
             "options": {
-                "cwd": "${fileDirname}"
+                "cwd": "${fileDirname}",
+                "shell": {
+                    "executable": "cmd.exe",
+                    "args": ["/d", "/s", "/c"]
+                }
             },
             "problemMatcher": [
                 "$msCompile"
@@ -57,13 +48,15 @@
         },
         {
             "label": "创建编译输出目录",
-            "type": "process",
-            "command": "cmd.exe",
-            "args": [
-                "/d",
-                "/c",
-                "if not exist \"${workspaceFolder}\\build\\${relativeFileDirname}\" mkdir \"${workspaceFolder}\\build\\${relativeFileDirname}\""
-            ],
+            "type": "shell",
+            "command": "if not exist \"${workspaceFolder}\\build\\${relativeFileDirname}\" mkdir \"${workspaceFolder}\\build\\${relativeFileDirname}\"",
+            "args": [],
+            "options": {
+                "shell": {
+                    "executable": "cmd.exe",
+                    "args": ["/d", "/s", "/c"]
+                }
+            },
             "problemMatcher": []
         }
     ],
